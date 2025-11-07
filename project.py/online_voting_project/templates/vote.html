@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head>
+  <meta charset="utf-8"><title>Cast Vote</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head><body class="bg-light">
+  <div class="container" style="max-width:720px;padding-top:30px;">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3>Hello, {{ name }} — Cast your vote</h3>
+        <form method="post">
+          {% for c in candidates %}
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="candidate" id="c{{ c['id'] }}" value="{{ c['id'] }}" required>
+              <label class="form-check-label" for="c{{ c['id'] }}">{{ c['name'] }}</label>
+            </div>
+          {% endfor %}
+          <br>
+          <button class="btn btn-primary">Submit Vote</button>
+          <a class="btn btn-link" href="/logout">Logout</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</body></html>
